@@ -1,0 +1,31 @@
+name: Feature Request
+description: Suggest a new connector, video pipeline, creative template, or skill improvement
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: pillar
+    attributes:
+      label: Pillar
+      options:
+        - Onboarding
+        - 1. Creatives
+        - 2. Content (Text)
+        - 3. Videos & Avatars
+        - 4. Media Buying & Connectors
+        - Core CLI / Docs
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What workflow gap are you solving?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should it work while staying company-agnostic and safe by default?
+    validations:
+      required: true

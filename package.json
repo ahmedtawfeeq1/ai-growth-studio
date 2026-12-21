@@ -1,9 +1,35 @@
 {
   "name": "ai-growth-studio",
   "version": "1.0.0",
-  "description": "Company-agnostic AI Growth, Creative, Content, Video/Avatar & Performance Marketing Studio",
+  "description": "Company-agnostic AI studio for creatives, copywriting, AI avatar & motion-graphics video, and MCP-powered media buying.",
   "type": "module",
   "private": true,
+  "license": "MIT",
+  "homepage": "https://github.com/ahmedtawfeeq1/ai-growth-studio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedtawfeeq1/ai-growth-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ahmedtawfeeq1/ai-growth-studio/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "mcp",
+    "claude-code",
+    "antigravity",
+    "media-buying",
+    "meta-ads",
+    "tiktok-ads",
+    "heygen",
+    "remotion",
+    "hyperframes",
+    "motion-graphics",
+    "video-generation",
+    "content-marketing",
+    "growth-engineering"
+  ],
   "scripts": {
     "growth": "node bin/growth-studio.mjs",
     "setup": "node bin/growth-studio.mjs setup",

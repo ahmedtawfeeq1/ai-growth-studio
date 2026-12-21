@@ -1,0 +1,47 @@
+name: Bug Report
+description: Report a bug in a skill, connector CLI, script, or template
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please do **not** include API keys, tokens, real customer data, or private screenshots.
+  - type: input
+    id: area
+    attributes:
+      label: Area / Skill / Connector
+      placeholder: "e.g., onboarding-setup, heygen_v3.py, growth-studio doctor, meta-ads"
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: AI Client Tool
+      options:
+        - Claude Code
+        - Claude Desktop
+        - Antigravity
+        - Codex
+        - Gemini CLI
+        - Cursor
+        - CLI only / N/A
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run '...'
+        2. See error '...'
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, Node version, Python version"
