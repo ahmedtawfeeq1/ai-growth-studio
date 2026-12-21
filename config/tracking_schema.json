@@ -1,0 +1,147 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": null,
+  "domains": {
+    "marketing_site": "yourdomain.com",
+    "web_app": "app.yourdomain.com",
+    "api_backend": "api.yourdomain.com",
+    "messaging_entry": ""
+  },
+  "cross_domain_configuration": {
+    "gtm_conversion_linker_enabled": true,
+    "auto_link_domains": [
+      "yourdomain.com",
+      "app.yourdomain.com"
+    ],
+    "decorate_forms": true,
+    "url_position": "query",
+    "first_party_cookies": [
+      "_fbc",
+      "_fbp",
+      "_ttp",
+      "_ga",
+      "brand_anon_id"
+    ],
+    "messaging_attribution_bridge": {
+      "method": "Pre-filled reference token in opening message + CAPI click-id/phone matching",
+      "ref_param_pattern": "ref=brand_{utm_campaign}_{utm_content}_{fbc_short}"
+    }
+  },
+  "deduplication_contract": {
+    "event_id_format": "brand_{funnel_stage_code}_{entity_id}_{timestamp_bucket}",
+    "hashing_algorithm": "SHA-256",
+    "normalization_rules": {
+      "email": "lowercase, trim whitespace before SHA-256",
+      "phone": "E.164 digits only (no +, spaces, or dashes) before SHA-256",
+      "country": "lowercase 2-letter ISO 3166-1 alpha-2 before SHA-256"
+    },
+    "minimum_emq_target": 7.5,
+    "required_user_data_fields": [
+      "ph",
+      "em",
+      "client_ip_address",
+      "client_user_agent",
+      "fbc",
+      "fbp",
+      "external_id"
+    ]
+  },
+  "funnel_events": [
+    {
+      "stage_id": "1_TOF_VISIT",
+      "funnel_name": "Top-of-Funnel Visit",
+      "trigger_description": "User lands on marketing site or vertical landing page",
+      "source_system": "gtm_web",
+      "ga4_event": "page_view",
+      "meta_event": "ViewContent",
+      "tiktok_event": "ViewContent",
+      "optimize_for_bidding": false,
+      "diagnostic_kpi": "LPV / Link Clicks >= 75%"
+    },
+    {
+      "stage_id": "2A_SELF_SERVE_SIGNUP",
+      "funnel_name": "Self-Serve Signup",
+      "trigger_description": "User completes registration or OAuth signup on web app",
+      "source_system": "web_app + api_backend",
+      "ga4_event": "sign_up",
+      "meta_event": "CompleteRegistration",
+      "tiktok_event": "CompleteRegistration",
+      "optimize_for_bidding": true,
+      "campaign_role": "Upper-funnel self-serve activation"
+    },
+    {
+      "stage_id": "2B_ACTIVATION",
+      "funnel_name": "Product Activation / Trial Started",
+      "trigger_description": "User completes core onboarding action inside the product",
+      "source_system": "web_app + api_backend",
+      "ga4_event": "trial_started",
+      "meta_event": "StartTrial",
+      "tiktok_event": "StartTrial",
+      "default_value": 10.0,
+      "currency": "USD",
+      "optimize_for_bidding": true,
+      "campaign_role": "High-intent product activation signal"
+    },
+    {
+      "stage_id": "3A_RAW_INQUIRY",
+      "funnel_name": "Raw Chat / Form Inquiry",
+      "trigger_description": "Prospect opens a chat or submits an unqualified initial message",
+      "source_system": "api_backend",
+      "ga4_event": "generate_lead_chat",
+      "meta_event": "Contact",
+      "tiktok_event": "Contact",
+      "optimize_for_bidding": false,
+      "warning": "Never optimize sales campaigns for raw Contact or MessagingConversationsStarted alone."
+    },
+    {
+      "stage_id": "3B_QUALIFIED_LEAD",
+      "funnel_name": "Qualified Lead",
+      "trigger_description": "Prospect passes qualification criteria and moves to Qualified/Proposal stage in CRM",
+      "source_system": "api_backend CAPI webhook",
+      "crm_pipeline_stages": [
+        "Qualified",
+        "Interested",
+        "Proposal"
+      ],
+      "ga4_event": "qualified_lead",
+      "meta_event": "Lead",
+      "tiktok_event": "SubmitForm",
+      "default_value": 50.0,
+      "currency": "USD",
+      "optimize_for_bidding": true,
+      "campaign_role": "Primary optimization event for lead/demo campaigns"
+    },
+    {
+      "stage_id": "4_MEETING_BOOKED",
+      "funnel_name": "Demo / Meeting Booked",
+      "trigger_description": "Prospect books a sales/demo meeting on calendar",
+      "source_system": "api_backend CAPI webhook + GTM browser",
+      "crm_pipeline_stages": [
+        "Meeting Booked"
+      ],
+      "ga4_event": "book_demo",
+      "meta_event": "Schedule",
+      "tiktok_event": "Schedule",
+      "default_value": 150.0,
+      "currency": "USD",
+      "optimize_for_bidding": true,
+      "campaign_role": "High-intent pipeline optimization event"
+    },
+    {
+      "stage_id": "5_PAID_CUSTOMER",
+      "funnel_name": "Paid Purchase / Subscription",
+      "trigger_description": "Customer completes checkout or pays invoice in billing/CRM system",
+      "source_system": "billing/CRM webhook + api_backend CAPI webhook",
+      "crm_pipeline_stages": [
+        "Won"
+      ],
+      "ga4_event": "purchase",
+      "meta_event": "Purchase",
+      "tiktok_event": "CompletePayment",
+      "package_values": {},
+      "currency": "USD",
+      "optimize_for_bidding": true,
+      "campaign_role": "Ultimate ROAS truth signal"
+    }
+  ]
+}

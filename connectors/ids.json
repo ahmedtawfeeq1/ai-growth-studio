@@ -1,0 +1,33 @@
+{
+  "_note": "Canonical non-secret account IDs for your company. Populated during `onboarding-setup`.",
+  "meta": {
+    "adAccountId": "",
+    "adAccountNote": "pass without act_ prefix",
+    "datasetId": "",
+    "businessId": "",
+    "pageId": "",
+    "igActorId": ""
+  },
+  "tiktok": {
+    "advertiserId": "",
+    "identity": "",
+    "pixelId": "",
+    "currency": "USD"
+  },
+  "gtm": {
+    "containerId": "",
+    "serverContainerId": "",
+    "site": ""
+  },
+  "ga4": {
+    "propertyId": "",
+    "measurementId": ""
+  },
+  "crm": {
+    "system": "",
+    "primaryPipelineId": "",
+    "notes": ""
+  },
+  "timezone": "UTC",
+  "currency": "USD"
+}

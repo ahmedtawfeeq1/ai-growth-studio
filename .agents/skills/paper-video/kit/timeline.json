@@ -1,0 +1,37 @@
+{
+  "note": "paper-video: bpm is 60 so beats ARE seconds. Marks come from anchors (phrases in the voiceover) via scripts/anchors.mjs. music.bpm is the score's own tempo. Never run beats.py in a paper-video project.",
+  "title": "",
+  "duration": 30,
+  "fps": 30,
+  "bpm": 60,
+  "formats": [
+    "9x16"
+  ],
+  "music": {
+    "source": "synth",
+    "bpm": 84,
+    "chords": [
+      "Am",
+      "F",
+      "C",
+      "G"
+    ],
+    "sections": [
+      {
+        "at": 0,
+        "kind": "dark"
+      }
+    ],
+    "seed": 4242
+  },
+  "mix": {
+    "music": -15,
+    "sfx": -6,
+    "vo": 0,
+    "duck": true
+  },
+  "voiceover": null,
+  "anchors": {},
+  "marks": {},
+  "sfx": []
+}

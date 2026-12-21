@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+STUDIO_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+VENV_PY="$STUDIO_DIR/.venv-cohere-asr/bin/python"
+
+if [ ! -x "$VENV_PY" ]; then
+  echo "Error: Cohere ASR venv not found at $VENV_PY" >&2
+  echo "Set up with: uv venv \"$STUDIO_DIR/.venv-cohere-asr\" --python 3.11 && uv pip install --python \"$VENV_PY\" \"transformers[torch,audio]>=5.27.0\" huggingface_hub soundfile librosa sentencepiece protobuf accelerate" >&2
+  exit 1
+fi
+
+exec "$VENV_PY" "$SCRIPT_DIR/transcribe_cohere.py" "$@"

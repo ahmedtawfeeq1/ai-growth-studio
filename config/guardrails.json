@@ -1,0 +1,66 @@
+{
+  "_note": "Machine-readable guardrails read by scripts/preflight_safety_check.mjs and all media-buying/video skills. Customize via `onboarding-setup`.",
+  "budget_guardrails": {
+    "account_currency": "USD",
+    "minor_unit_multiplier": 100,
+    "max_monthly_spend": 3000,
+    "target_daily_spend": 100,
+    "hard_daily_ceiling": 150,
+    "min_single_campaign_daily_budget": 10,
+    "max_single_adset_daily_budget": 100,
+    "max_budget_scale_step_pct": 20
+  },
+  "campaign_consolidation_rules": {
+    "max_active_meta_campaigns": 2,
+    "max_active_tiktok_campaigns": 1,
+    "primary_optimization_event": "Lead",
+    "secondary_optimization_event": "Schedule",
+    "forbidden_optimization_events": [
+      "CONTACT",
+      "MESSAGING_CONVERSATIONS_STARTED",
+      "LINK_CLICKS"
+    ]
+  },
+  "staging_and_execution_safety": {
+    "default_meta_status": "PAUSED",
+    "default_tiktok_status": "DISABLE",
+    "require_human_signoff_to_activate": true,
+    "require_safe_zone_margins_9x16": {
+      "top_pct": 14,
+      "bottom_pct": 20
+    },
+    "required_utm_params": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content"
+    ]
+  },
+  "schedule": {
+    "timezone": "UTC",
+    "weekly_verdict_day": "Sunday",
+    "no_human_prompt_days": [
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "performance_thresholds": {
+    "min_data_days_for_verdict": 5,
+    "min_emq_score": 7.5,
+    "min_lpv_to_link_click_ratio": 0.75,
+    "max_browser_capi_dedup_discrepancy_pct": 5.0,
+    "min_hook_rate_3s_pct": 28.0,
+    "min_hold_rate_15s_pct": 12.0,
+    "min_outbound_ctr_pct": 1.2,
+    "target_cpa": 50,
+    "hold_cpa_max": 100,
+    "pause_cpa_above": 100,
+    "frequency_fatigue_cap_7d": 3.2,
+    "estimated_show_rate": 0.42
+  },
+  "video_spend_guardrails": {
+    "require_estimate_before_render": true,
+    "require_human_yes_before_paid_render": true,
+    "default_max_usd_per_render": 5.0
+  }
+}

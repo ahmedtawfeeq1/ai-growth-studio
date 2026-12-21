@@ -1,0 +1,20 @@
+{
+  "name": "ai-growth-studio",
+  "version": "1.0.0",
+  "description": "Company-agnostic AI Growth, Creative, Content, Video/Avatar & Performance Marketing Studio",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "growth": "node bin/growth-studio.mjs",
+    "setup": "node bin/growth-studio.mjs setup",
+    "doctor": "node bin/growth-studio.mjs doctor",
+    "test": "node --test test/*.test.mjs",
+    "preflight": "node scripts/preflight_safety_check.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "growth-studio": "bin/growth-studio.mjs"
+  }
+}

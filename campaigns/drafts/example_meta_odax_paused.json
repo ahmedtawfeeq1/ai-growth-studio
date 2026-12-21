@@ -1,0 +1,37 @@
+{
+  "platform": "meta_ads",
+  "account_currency": "USD",
+  "minor_unit_multiplier": 100,
+  "campaigns": [
+    {
+      "name": "EXAMPLE_META_LEADS_CAPI_CBO",
+      "objective": "OUTCOME_LEADS",
+      "status": "PAUSED",
+      "daily_budget": 6000,
+      "adsets": [
+        {
+          "name": "Broad_Qualified_Lead_Set",
+          "status": "PAUSED",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "promoted_object": {
+            "custom_event_type": "LEAD"
+          },
+          "ads": [
+            {
+              "name": "CR-001_E01_Pain_Hook_9x16",
+              "status": "PAUSED",
+              "angle_id": "E01_CORE_PAIN",
+              "aspect_ratio": "9:16",
+              "safe_zone_verified": true,
+              "safe_zone_margins": {
+                "top_pct": 14,
+                "bottom_pct": 22
+              },
+              "destination_url": "https://example.com/demo?utm_source=meta&utm_medium=paid_social&utm_campaign=example_leads_cbo&utm_content=cr001_e01"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

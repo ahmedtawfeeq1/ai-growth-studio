@@ -1,0 +1,6 @@
+{
+  "provider": "fish-audio",
+  "default_voice_id": "",
+  "default_voice_name": "",
+  "default_model": "s3-pro-free"
+}

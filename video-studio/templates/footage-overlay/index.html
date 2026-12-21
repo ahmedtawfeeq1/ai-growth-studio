@@ -1,0 +1,452 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"speakerName","type":"string","label":"Speaker Name","default":"Presenter Name"},
+    {"id":"speakerRole","type":"string","label":"Speaker Role","default":"Founder · Your Brand"},
+    {"id":"metricValue","type":"string","label":"Callout Metric","default":"7×"},
+    {"id":"metricLabel","type":"string","label":"Callout Label","default":"Faster Lead Qualification"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #f8fafc;
+        --muted: #cbd5e1;
+        --accent: #6366f1;
+        --emerald: #10b981;
+        --glass: rgba(11, 15, 26, 0.76);
+        --border: rgba(255, 255, 255, 0.18);
+        --font-sans: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #0b0f1a;
+        font-family: var(--font-sans);
+        color: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+      }
+
+      /* Underlying user-shot footage */
+      #main-footage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      /* Subtle bottom scrim for crisp caption readability */
+      .footage-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 15, 26, 0.12) 0%,
+          rgba(11, 15, 26, 0.0) 55%,
+          rgba(11, 15, 26, 0.52) 100%
+        );
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      /* Subtle top-left badge showing real footage overlay mode */
+      .rec-badge-wrap {
+        position: absolute;
+        top: 64px;
+        left: 96px;
+        z-index: 5;
+      }
+      .rec-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        font-family: var(--font-mono);
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: #e2e8f0;
+      }
+      .rec-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: var(--emerald);
+      }
+
+      /* 1. Animated Lower Third */
+      .lower-third-host {
+        position: absolute;
+        left: 96px;
+        bottom: 220px;
+        z-index: 6;
+        overflow: hidden;
+      }
+      .lower-third-card {
+        display: flex;
+        align-items: stretch;
+        border-radius: 18px;
+        overflow: hidden;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      }
+      .lt-accent {
+        width: 8px;
+        background: linear-gradient(180deg, #818cf8 0%, #6366f1 100%);
+      }
+      .lt-body {
+        padding: 20px 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .lt-name {
+        font-size: 34px;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+      .lt-role {
+        font-family: var(--font-mono);
+        font-size: 17px;
+        font-weight: 500;
+        color: #a5b4fc;
+        letter-spacing: 0.02em;
+      }
+
+      /* 2. Floating UI Callout Card (Right third) */
+      .callout-host {
+        position: absolute;
+        right: 96px;
+        top: 280px;
+        width: 440px;
+        z-index: 7;
+      }
+      .callout-card {
+        background: var(--glass);
+        border: 1px solid rgba(129, 140, 248, 0.45);
+        border-radius: 24px;
+        padding: 28px 30px;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .callout-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .callout-tag {
+        font-family: var(--font-mono);
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6ee7b7;
+      }
+      .check-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.2);
+        border: 1px solid rgba(16, 185, 129, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .callout-metric {
+        font-size: 76px;
+        line-height: 1;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        color: #ffffff;
+      }
+      .callout-label {
+        font-size: 24px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      .callout-bar-bg {
+        width: 100%;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        margin-top: 4px;
+      }
+      .callout-bar-fill {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        transform-origin: left center;
+        background: linear-gradient(90deg, #6366f1 0%, #10b981 100%);
+      }
+
+      /* 3. Synced Caption Bar (Bottom center) */
+      .caption-host {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 84px;
+        display: flex;
+        justify-content: center;
+        z-index: 8;
+      }
+      .caption-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 16px 32px;
+        border-radius: 18px;
+        background: rgba(11, 15, 26, 0.86);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+      }
+      .cap-word {
+        font-size: 32px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: rgba(248, 250, 252, 0.58);
+        padding: 4px 10px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Base Footage Layer (keeps its own audio) -->
+      <video
+        id="main-footage"
+        class="clip"
+        src="assets/sample-footage.mp4"
+        data-start="0"
+        data-duration="5"
+        data-track-index="0"
+        playsinline
+        data-has-audio="true"
+      ></video>
+
+      <div class="footage-scrim" data-layout-ignore></div>
+
+      <!-- Status Badge -->
+      <div
+        id="badge-clip"
+        class="clip rec-badge-wrap"
+        data-start="0"
+        data-duration="5"
+        data-track-index="1"
+        data-track-kind="graphics"
+      >
+        <div class="rec-badge" id="rec-badge">
+          <span class="rec-dot"></span>
+          <span>FOOTAGE + MOTION OVERLAY</span>
+        </div>
+      </div>
+
+      <!-- 1. Animated Lower Third (0.4s -> 3.8s) -->
+      <div
+        id="lower-third-clip"
+        class="clip lower-third-host"
+        data-start="0.4"
+        data-duration="3.4"
+        data-track-index="2"
+        data-track-kind="graphics"
+      >
+        <div class="lower-third-card" id="lower-third-card">
+          <div class="lt-accent"></div>
+          <div class="lt-body">
+            <div class="lt-name" data-var-text="speakerName">Presenter Name</div>
+            <div class="lt-role" data-var-text="speakerRole">Founder · Your Brand</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Floating UI Callout Card (1.2s -> 4.8s) -->
+      <div
+        id="callout-clip"
+        class="clip callout-host"
+        data-start="1.2"
+        data-duration="3.6"
+        data-track-index="3"
+        data-track-kind="graphics"
+      >
+        <div class="callout-card" id="callout-card">
+          <div class="callout-top">
+            <span class="callout-tag">Verified Impact</span>
+            <div class="check-circle" data-layout-ignore>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path
+                  id="check-path"
+                  d="M5 13l4 4L19 7"
+                  stroke="#34d399"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  pathLength="100"
+                  style="stroke-dasharray: 100 120; stroke-dashoffset: 110;"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="callout-metric" data-var-text="metricValue">7×</div>
+          <div class="callout-label" data-var-text="metricLabel">Faster Lead Qualification</div>
+          <div class="callout-bar-bg">
+            <div class="callout-bar-fill" id="callout-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Synced Caption Bar (Whisper-ready word highlight pattern) -->
+      <div
+        id="caption-clip"
+        class="clip caption-host"
+        data-start="0.3"
+        data-duration="4.5"
+        data-track-index="4"
+        data-track-kind="captions"
+        data-layout-allow-caption-zone
+      >
+        <div class="caption-pill" id="caption-pill">
+          <span class="cap-word" id="cw-0">Drop</span>
+          <span class="cap-word" id="cw-1">your</span>
+          <span class="cap-word" id="cw-2">raw</span>
+          <span class="cap-word" id="cw-3">footage</span>
+          <span class="cap-word" id="cw-4">—</span>
+          <span class="cap-word" id="cw-5">we</span>
+          <span class="cap-word" id="cw-6">animate</span>
+          <span class="cap-word" id="cw-7">everything.</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      // Badge gentle enter
+      tl.fromTo(
+        "#rec-badge",
+        { opacity: 0, y: -14 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" },
+        0.05,
+      );
+
+      // Lower third slide-in & clean exit before clip end (3.8s)
+      tl.fromTo(
+        "#lower-third-card",
+        { x: -120, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.52, ease: "power4.out" },
+        0.4,
+      );
+      tl.to(
+        "#lower-third-card",
+        { x: -80, opacity: 0, duration: 0.35, ease: "power2.in" },
+        3.4,
+      );
+
+      // Floating UI callout card pop-in + checkmark draw + progress fill + exit before 4.8s
+      tl.fromTo(
+        "#callout-card",
+        { x: 90, opacity: 0, scale: 0.94 },
+        { x: 0, opacity: 1, scale: 1, duration: 0.5, ease: "power4.out" },
+        1.2,
+      );
+      tl.to(
+        "#check-path",
+        { strokeDashoffset: 0, autoRound: false, duration: 0.42, ease: "power2.out" },
+        1.55,
+      );
+      tl.fromTo(
+        "#callout-bar-fill",
+        { scaleX: 0 },
+        { scaleX: 0.88, duration: 1.05, ease: "power3.out" },
+        1.45,
+      );
+      tl.to(
+        "#callout-card",
+        { y: -24, opacity: 0, duration: 0.32, ease: "power2.in" },
+        4.42,
+      );
+
+      // Caption pill entrance + word-by-word highlight
+      tl.fromTo(
+        "#caption-pill",
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.32, ease: "power3.out" },
+        0.3,
+      );
+
+      const words = [
+        { id: "#cw-0", t: 0.55 },
+        { id: "#cw-1", t: 0.85 },
+        { id: "#cw-2", t: 1.15 },
+        { id: "#cw-3", t: 1.45 },
+        { id: "#cw-4", t: 1.95 },
+        { id: "#cw-5", t: 2.25 },
+        { id: "#cw-6", t: 2.6 },
+        { id: "#cw-7", t: 3.05 },
+      ];
+
+      words.forEach((w, idx) => {
+        tl.to(
+          w.id,
+          {
+            color: "#ffffff",
+            backgroundColor: "rgba(99, 102, 241, 0.85)",
+            duration: 0.14,
+            ease: "power2.out",
+          },
+          w.t,
+        );
+        const endT = idx < words.length - 1 ? words[idx + 1].t : 4.2;
+        tl.to(
+          w.id,
+          {
+            color: "#f8fafc",
+            backgroundColor: "rgba(99, 102, 241, 0)",
+            duration: 0.18,
+            ease: "power2.out",
+          },
+          endT,
+        );
+      });
+
+      tl.to("#caption-pill", { y: 18, opacity: 0, duration: 0.25, ease: "power2.in" }, 4.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

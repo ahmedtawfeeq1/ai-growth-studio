@@ -1,0 +1,43 @@
+{
+  "onboarded": false,
+  "company_name": null,
+  "updated_at": null,
+  "pillars": {
+    "creatives": {
+      "status": "not_started",
+      "gaps": [
+        "brand_identity",
+        "logos_and_fonts",
+        "post_templates_themed",
+        "product_screenshots"
+      ]
+    },
+    "content": {
+      "status": "not_started",
+      "gaps": [
+        "voice_and_tone",
+        "cta_and_hashtags",
+        "banned_phrases",
+        "ad_angles"
+      ]
+    },
+    "videos_and_avatars": {
+      "status": "not_started",
+      "gaps": [
+        "video_engines_selected",
+        "voice_provider_configured",
+        "avatar_or_presenter_setup",
+        "local_toolchain_checked"
+      ]
+    },
+    "media_buying_and_connectors": {
+      "status": "not_started",
+      "gaps": [
+        "guardrails_and_currency",
+        "account_ids",
+        "mcp_connectors_wired",
+        "doctor_verified"
+      ]
+    }
+  }
+}

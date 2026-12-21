@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>Screen Showcase Template</title>
+  <link rel="stylesheet" href="../_base.css">
+  <style>
+    .window {
+      position: absolute;
+      top: 400px;
+      left: 72px;
+      right: 72px;
+      height: 620px;
+      background: var(--ui-bg);
+      color: var(--ui-ink);
+      border-radius: 22px;
+      box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font: 700 32px var(--font-body);
+    }
+    .chip-1 { top: 365px; left: 96px; background: var(--accent); }
+    .chip-2 { bottom: 290px; right: 96px; background: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="logo" style="font:800 38px var(--font-display);color:var(--ink);">YOUR BRAND</div>
+  <div class="h1">Show your product <span class="pill">in action</span></div>
+  <!-- Replace div.window with <img class="shot" src="../../product_screens/sample.png" ...> (whole window, never cropped) -->
+  <div class="window">Drop redacted full-window screenshot here</div>
+  <div class="label chip-1">Key Feature 1</div>
+  <div class="label chip-2">Outcome Highlight</div>
+  <div class="url">yourdomain.com</div>
+</body>
+</html>

@@ -1,0 +1,182 @@
+{
+  "profiles": {
+    "ads": ["meta-ads", "tiktok-ads", "tiktok-social"],
+    "analytics": ["gtm", "ga4", "clarity", "pagespeed"],
+    "lifecycle": ["customerio", "n8n"],
+    "revenue": ["odoo", "calendar"]
+  },
+  "clients": {
+    "claude-code": { "name": "Claude Code", "remote": "http", "toolLimit": null, "claudeAi": true },
+    "claude-desktop": { "name": "Claude Desktop", "remote": "mcp-remote", "toolLimit": null, "claudeAi": true },
+    "antigravity": { "name": "Antigravity", "remote": "http", "toolLimit": 100, "claudeAi": false },
+    "gemini": { "name": "Gemini CLI", "remote": "http", "toolLimit": null, "claudeAi": false },
+    "codex": { "name": "Codex", "remote": "http", "toolLimit": 128, "claudeAi": false }
+  },
+  "pins": { "mcp-remote": "0.18.1" },
+  "connectors": [
+    {
+      "id": "meta-ads",
+      "name": "Meta Ads",
+      "transport": "remote",
+      "url": "https://mcp.facebook.com/ads",
+      "claudeAiUrl": "claude.ai → Settings → Connectors → Add custom connector → https://mcp.facebook.com/ads (sign in with Facebook; pick only your business, page and ad account)",
+      "auth": "oauth",
+      "secretAuth": { "key": "META_SYSTEM_USER_TOKEN", "header": "Authorization", "prefix": "Bearer " },
+      "secrets": [
+        { "key": "META_SYSTEM_USER_TOKEN", "help": "business.facebook.com → Settings → Users → System users → Add (role: EMPLOYEE) → Assign your ad account → Generate token with ads_read, ads_management, ads_mcp_management", "expiresDays": null }
+      ],
+      "access": "Your own Facebook login with access to <META_AD_ACCOUNT_ID>",
+      "clients": {
+        "antigravity": { "auth": "secret", "notice": "Meta only allows its own sign-in for Claude apps. Here you need your own system-user token with the EMPLOYEE role (Admin-role tokens are rejected)." },
+        "gemini": { "auth": "secret", "notice": "Meta only allows its own sign-in for Claude apps. Here you need your own system-user token with the EMPLOYEE role (Admin-role tokens are rejected)." },
+        "codex": { "auth": "secret", "notice": "Meta only allows its own sign-in for Claude apps. Here you need your own system-user token with the EMPLOYEE role (Admin-role tokens are rejected)." },
+        "claude-code": { "mode": "claude-ai" },
+        "claude-desktop": { "mode": "claude-ai" }
+      },
+      "tools": 30,
+      "advanced": "Your own Meta app: --client-id OAuth in every client.",
+      "readOnly": "Read-only by default. Pass the ad account without act_. Never change budgets, status or creatives without a human yes."
+    },
+    {
+      "id": "tiktok-ads",
+      "name": "TikTok Ads",
+      "transport": "remote",
+      "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer",
+      "auth": "oauth",
+      "access": "Your own TikTok for Business login with access to <TIKTOK_ADVERTISER_ID> (sign-in lasts 30 days)",
+      "tools": 400,
+      "readOnly": "Read-only by default. Never create/update/delete campaigns without a human yes."
+    },
+    {
+      "id": "tiktok-social",
+      "name": "TikTok Social (organic)",
+      "transport": "remote",
+      "url": "https://business-api.tiktok.com/open_mcp/tt-ads-mcp-organic-social",
+      "auth": "oauth",
+      "access": "Your own TikTok login with access to @yourhandle (sign-in lasts 1 year)",
+      "tools": 40,
+      "readOnly": "Read-only by default. Never post or reply without a human yes."
+    },
+    {
+      "id": "gtm",
+      "name": "Google Tag Manager (via Stape)",
+      "transport": "remote",
+      "url": "https://gtm-mcp.stape.io/mcp",
+      "auth": "oauth",
+      "access": "Your own Google account with access to <GTM_CONTAINER_ID> (free; no Stape account needed)",
+      "aliases": ["google-tag-manager"],
+      "tools": 30,
+      "advanced": "Google Tag Manager API with your own Google OAuth client (no middleman).",
+      "readOnly": "Read-only by default. Never create, update or publish a workspace/version without a human yes."
+    },
+    {
+      "id": "ga4",
+      "name": "Google Analytics 4 (via Stape)",
+      "transport": "remote",
+      "url": "https://mcp-google-analytics.stape.io/mcp",
+      "auth": "oauth",
+      "access": "Your own Google account with Viewer access to your company's GA4 property (free)",
+      "aliases": ["google-analytics-ga4"],
+      "tools": 10,
+      "advanced": "Google's official analytics-mcp (local, read-only): free Google Cloud project + Analytics Admin & Data APIs + gcloud auth application-default login + pipx.",
+      "readOnly": "Read-only."
+    },
+    {
+      "id": "clarity",
+      "name": "Microsoft Clarity",
+      "transport": "local",
+      "auth": "secret",
+      "command": "npx",
+      "args": ["-y", "@microsoft/clarity-mcp-server@3.0.0"],
+      "secrets": [
+        { "key": "CLARITY_API_TOKEN", "help": "clarity.microsoft.com → your project → Settings → Data export → Generate new API token", "expiresDays": null }
+      ],
+      "access": "Your own Microsoft login with Admin access to your company's Clarity project (to create the token)",
+      "tools": 3,
+      "readOnly": "Read-only. Data export API allows 10 calls/day per project — cache results."
+    },
+    {
+      "id": "pagespeed",
+      "name": "PageSpeed Insights",
+      "transport": "skill",
+      "auth": "none",
+      "access": "A free Google API key (PageSpeed Insights API) — without one, Google's shared anonymous quota is usually exhausted (HTTP 429)",
+      "tools": 0,
+      "advanced": "Free PageSpeed API key from Google Cloud (APIs & Services → Credentials) → export PSI_API_KEY in your shell; the skill adds &key= when it is set, for higher quota.",
+      "readOnly": "Read-only."
+    },
+    {
+      "id": "calendar",
+      "name": "Google Calendar",
+      "transport": "remote",
+      "url": "https://calendarmcp.googleapis.com/mcp/v1",
+      "auth": "oauth",
+      "access": "Your own Google account with access to your sales/booking calendars",
+      "clients": {
+        "claude-code": { "mode": "claude-ai" },
+        "claude-desktop": { "mode": "claude-ai" },
+        "antigravity": { "mode": "unsupported" },
+        "gemini": { "mode": "unsupported" },
+        "codex": { "mode": "unsupported" }
+      },
+      "claudeAiUrl": "claude.ai → Settings → Connectors → Google Calendar",
+      "tools": 10,
+      "advanced": "Google's remote Calendar MCP with your own OAuth client.",
+      "readOnly": "Read-only. Dedupe bookings by phone/email across calendars."
+    },
+    {
+      "id": "customerio",
+      "name": "Customer.io (lifecycle emails, journeys, segments)",
+      "transport": "remote",
+      "url": "https://mcp.customer.io/mcp",
+      "auth": "oauth",
+      "access": "Your own Customer.io login with access to your company workspace",
+      "clients": {
+        "claude-code": { "mode": "claude-ai" },
+        "claude-desktop": { "mode": "claude-ai" }
+      },
+      "claudeAiUrl": "claude.ai → Settings → Connectors → Customer.io (US: https://mcp.customer.io/mcp | EU: https://mcp-eu.customer.io/mcp)",
+      "aliases": ["customer-io", "cio"],
+      "tools": 5,
+      "advanced": "Official CLI for terminal workflows: npm install -g @customerio/cli (EU accounts use https://mcp-eu.customer.io/mcp).",
+      "readOnly": "Read-only by default (cio_read_api). Campaign/segment writes (cio_write_api) and deletes (cio_delete_api) need a human yes.",
+      "smokeTest": { "tool": "cio_prime", "args": {} }
+    },
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "transport": "local",
+      "auth": "secret",
+      "command": "npx",
+      "args": ["-y", "n8n-mcp@2.96.1"],
+      "env": { "MCP_MODE": "stdio", "LOG_LEVEL": "error", "DISABLE_CONSOLE_OUTPUT": "true" },
+      "secrets": [
+        { "key": "N8N_API_URL", "help": "Your n8n base URL, e.g. https://n8n.yourdomain.com", "expiresDays": null },
+        { "key": "N8N_API_KEY", "help": "n8n → Settings → n8n API → Create API key", "expiresDays": null }
+      ],
+      "access": "Your own n8n user + API key",
+      "aliases": ["n8n-mcp"],
+      "tools": 25,
+      "readOnly": "Read-only by default. Never activate, edit or delete workflows without a human yes."
+    },
+    {
+      "id": "odoo",
+      "name": "Odoo (meetings, invoices)",
+      "transport": "local",
+      "auth": "secret",
+      "command": "uvx",
+      "args": ["mcp-server-odoo@0.9.0"],
+      "env": { "ODOO_YOLO": "read" },
+      "secrets": [
+        { "key": "ODOO_URL", "help": "e.g. https://yourcompany.odoo.com", "expiresDays": null },
+        { "key": "ODOO_DB", "help": "Odoo database name", "expiresDays": null },
+        { "key": "ODOO_USER", "help": "Your Odoo login email", "expiresDays": null },
+        { "key": "ODOO_API_KEY", "help": "Odoo → My Profile → Account Security → New API Key", "expiresDays": null }
+      ],
+      "access": "A dedicated Odoo user with read access to Sales/Invoicing only — the connector reads everything that user can see (not your admin login)",
+      "tools": 6,
+      "advanced": "Standard mode: install the Odoo MCP module on the instance for per-model access control, then drop ODOO_YOLO. The simple path uses read-only mode on Odoo's normal API (no module).",
+      "readOnly": "Read-only. Odoo is channel-level only — never use it alone for ad attribution."
+    }
+  ]
+}

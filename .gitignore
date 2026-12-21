@@ -1,0 +1,35 @@
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.crt
+config/gcp_service_account.json
+
+# Dependencies & OS
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.venv*
+
+# Private & raw assets (never commit unredacted customer data)
+creatives/private/
+creatives/rendered_staging/*
+!creatives/rendered_staging/.gitkeep
+
+# Local video build artifacts & generated IDs
+video-studio/projects/*/out/
+video-studio/projects/*/renders/
+video-studio/projects/*/assets/transcripts/
+video-studio/projects/*/*.meta.json
+promoat-kit/tools/ids.json
+
+# Live snapshots & generated reports
+campaigns/active_snapshots/*
+!campaigns/active_snapshots/.gitkeep
+reports/daily/*.md
+reports/weekly/*.md
+reports/growth-360/*.md

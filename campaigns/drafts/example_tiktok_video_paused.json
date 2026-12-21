@@ -1,0 +1,31 @@
+{
+  "platform": "tiktok_ads_v1_3",
+  "account_currency": "USD",
+  "campaigns": [
+    {
+      "campaign_name": "EXAMPLE_TT_VIDEO_LEADS",
+      "objective_type": "LEAD_GENERATION",
+      "operation_status": "DISABLE",
+      "budget": 30,
+      "adgroups": [
+        {
+          "adgroup_name": "Broad_Vertical_Video_AG",
+          "operation_status": "DISABLE",
+          "ads": [
+            {
+              "ad_name": "CR-002_E02_Demo_Reel_9x16",
+              "operation_status": "DISABLE",
+              "aspect_ratio": "9:16",
+              "safe_zone_verified": true,
+              "safe_zone_margins": {
+                "top_pct": 15,
+                "bottom_pct": 22
+              },
+              "destination_url": "https://example.com/demo?utm_source=tiktok&utm_medium=paid_social&utm_campaign=example_tt_leads&utm_content=cr002_e02"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

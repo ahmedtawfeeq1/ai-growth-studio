@@ -1,0 +1,42 @@
+{
+  "api_base": "https://api.heygen.com/v3",
+  "avatar_group_id": "",
+  "avatar_name": "",
+  "consent_status": "pending",
+  "looks": {
+    "example_16x9": {
+      "id": "",
+      "type": "photo_avatar",
+      "size": "1920x1080",
+      "orientation": "landscape",
+      "notes": "Populate with your presenter look ID via `heygen_v3.py looks`"
+    },
+    "example_digital_twin_16x9": {
+      "id": "",
+      "type": "digital_twin",
+      "size": "1280x720",
+      "orientation": "landscape",
+      "notes": "Optional real video motion driver (engine.reference_look_id)"
+    }
+  },
+  "defaults": {
+    "look": "",
+    "reference_look": "",
+    "engine": "heygen-avatar-6-turbo",
+    "motion_expressiveness": "less",
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "service_tier": "default"
+  },
+  "rates_usd_per_sec": {
+    "heygen-avatar-6-turbo": {
+      "1080p": 0.05,
+      "2k": 0.0875
+    },
+    "heygen-avatar-6": {
+      "1080p": 0.10,
+      "2k": 0.145
+    }
+  },
+  "fast_multiplier": 2.0
+}

@@ -1,0 +1,119 @@
+# ==============================================================================
+# Brand Brain & Product Truth (config/brand_brain.yaml)
+# Single source of truth for Creatives, Content, Videos & Media Buying.
+# Populate this file manually or by running the `onboarding-setup` skill.
+# ==============================================================================
+
+company:
+  name: "TODO: Your Company Name"
+  tagline: "TODO: One-line positioning statement"
+  localized_names: {}
+    # Example:
+    # ar: "اسم شركتك"
+  tts_phonetic_spellings: {}
+    # Example for TTS pronunciation accuracy (e.g., Fish Audio / ElevenLabs / HeyGen):
+    # ar: "Phonetic spelling your TTS engine pronounces cleanly"
+  founders_or_presenters:
+    - name: "TODO: Presenter Name"
+      role: "TODO: Role / Title"
+      personal_brand_hashtag: ""
+      consent_on_file: false # Set true ONLY with written consent for AI avatar/voice cloning
+  urls:
+    marketing_site: "https://yourdomain.com"
+    web_app: "https://app.yourdomain.com"
+    api_base: "https://api.yourdomain.com"
+    ios_app: ""
+    android_app: ""
+  primary_cta:
+    label: "TODO: e.g., Book a demo"
+    url: "https://yourdomain.com/contact"
+    channel: "web" # web | whatsapp | calendar | app
+  secondary_cta:
+    label: "TODO: e.g., Start free trial"
+    url: "https://app.yourdomain.com/signup"
+
+visual_identity:
+  theme_mode: "dark" # dark | light
+  primary_color: "#4F46E5"
+  secondary_color: "#818CF8"
+  surface_dark: "#0B1020"
+  surface_light: "#F8FAFC"
+  text_on_dark: "#FFFFFF"
+  text_muted_on_dark: "#94A3B8"
+  text_on_light: "#0F172A"
+  accent_colors: []
+    # Optional secondary accents for specific product pillars/characters
+  semantic_ok: "#16A34A"
+  semantic_error: "#DC2626"
+  fonts:
+    display: "Inter"
+    body: "Inter"
+    rtl_display: "" # e.g., "Tajawal" or "Readex Pro" if using Arabic/Hebrew
+  text_direction: "ltr" # ltr | rtl
+  logo_on_dark: "creatives/brand/logo-white.png"
+  logo_on_light: "creatives/brand/logo-color.png"
+
+voice_and_content:
+  primary_languages: ["en"]
+  dialect_or_register: "TODO: e.g., Clear conversational B2B English"
+  speaker_pov: "we" # "we" (company team) | "i" (founder)
+  reader_address: "direct-second-person" # e.g., "you", friendly peer tone
+  tone_rules:
+    - "Lead with concrete problems, numbers, and usable steps — never promise future value without delivering some now."
+    - "Explain like a practitioner talking across the table, not a brochure."
+    - "Keep paragraphs short: one idea per paragraph with a blank line between."
+  formatting_rules:
+    - "Keep single sentences on one line; break lines only for lists or distinct items."
+    - "Vary post structures (story, checklist, before/after, Q&A, myth vs fact) — never repeat the same template back-to-back."
+    - "Avoid light alpha/opacity on joined scripts (e.g., Arabic) — use solid muted hex colors."
+  emoji_policy:
+    allowed: [] # e.g., ["✅", "⬇️", "🤝"]
+    forbidden: ["🔥", "🚀", "💪", "😅"]
+    placement: "end-of-line-only, never in hook"
+  signature_ending_block: |
+    TODO: Replace with your standard closing CTA block.
+
+    Example:
+    Want help with [topic from this post]? Check out the link in the first comment.
+  hashtags:
+    required: [] # e.g., ["#YourBrand"]
+    optional_max: 2
+  banned_phrases:
+    - "TODO: Add filler words, off-brand slang, or prohibited terminology"
+  reference_posts: []
+    # Paste 1-3 real posts or file paths that exemplify your exact brand voice.
+
+product_truth:
+  positioning: "TODO: What your product does, for whom, and what makes it different"
+  differentiators:
+    - "TODO: Differentiator 1"
+    - "TODO: Differentiator 2"
+  core_features:
+    - name: "TODO: Feature / Module Name"
+      role: "TODO: What it does"
+      capabilities:
+        - "TODO: Capability 1"
+      proof_stat: "" # Only add sourced or verified metrics
+  verified_stats: []
+    # e.g., - stat: "100+ active customers" (source: "Internal dashboard, YYYY-MM-DD")
+  pricing_policy: "TODO: e.g., Do not quote prices in ads unless explicitly approved"
+  never_claim:
+    - "Unverified conversion rates, ROI guarantees, or unapproved pricing"
+    - "Unlaunched roadmap features presented as live"
+    - "Customer names without explicit written permission"
+
+icp_segments:
+  - id: "segment_1"
+    name: "TODO: Primary ICP / Vertical"
+    pain_point: "TODO: Urgent, costly pain point this segment feels"
+    solution_angle: "TODO: How your product resolves it"
+    hook_ideas:
+      - "TODO: First-second qualifying hook"
+
+privacy_gate:
+  fictional_demo_brand_name: "Acme Studio" # Used in all mockups, UI demos & example chats
+  redacted_screens_dir: "creatives/product_screens"
+  forbidden_exposures:
+    - "Real customer names, emails, phone numbers, or chat transcripts"
+    - "API keys, webhook URLs, tokens, or internal account IDs"
+    - "Live QR codes or unredacted browser/app sidebar account footers"
